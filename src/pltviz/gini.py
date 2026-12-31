@@ -9,6 +9,7 @@ Contents:
 import numpy as np
 import seaborn as sns
 from matplotlib import pyplot as plt
+from scipy.integrate import trapezoid
 
 default_sat = 0.95
 
@@ -43,8 +44,8 @@ def gini(shares=None, dsat=default_sat, axis=None):
     shares_cumsum = np.cumsum(a=shares, axis=None)
     pe_line = np.linspace(start=0.0, stop=1.0, num=len(shares_cumsum))
 
-    area_under_lorenz = np.trapz(y=shares_cumsum, dx=1 / len(shares_cumsum))
-    area_under_pe = np.trapz(y=pe_line, dx=1 / len(shares_cumsum))
+    area_under_lorenz = trapezoid(y=shares_cumsum, dx=1 / len(shares_cumsum))
+    area_under_pe = trapezoid(y=pe_line, dx=1 / len(shares_cumsum))
 
     gini = (area_under_pe - area_under_lorenz) / area_under_pe
 
